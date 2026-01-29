@@ -28,8 +28,7 @@ class UsersDetails extends StatelessWidget {
                 _buildItem(
                   icon: Icons.person,
                   label: 'Name',
-                  value:
-                      '${user.name?.firstname ?? ''} ${user.name?.lastname ?? ''}',
+                  value:'${user.name?.firstname ?? ''} ${user.name?.lastname ?? ''}',
                 ),
                 const Divider(),
                 _buildItem(

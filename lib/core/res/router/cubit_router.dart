@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 
 class CustomNavigator {
-  static push(BuildContext context, Widget page) {
-    Navigator.push(
+  static void push(BuildContext context, String routeName, {Object? args}) {
+    Navigator.pushNamed(
       context,
-      MaterialPageRoute(builder: (_) => page),
+      routeName,
+      arguments: args,
     );
   }
 
-  static pop(BuildContext context) {
+  static void pop(BuildContext context) {
     Navigator.pop(context);
   }
 
-  static pushReplacement(BuildContext context, Widget page) {
-    Navigator.pushReplacement(
+  static void pushReplacement(
+      BuildContext context, String routeName, {Object? args}) {
+    Navigator.pushReplacementNamed(
       context,
-      MaterialPageRoute(builder: (_) => page),
+      routeName,
+      arguments: args,
     );
   }
 }

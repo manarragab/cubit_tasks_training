@@ -1,3 +1,5 @@
+import 'package:flutter_app/features/login/presentation/cubit/login_cubit.dart';
+import 'package:flutter_app/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:flutter_app/features/users/data/data_resources/users_remote_data_source.dart';
 import 'package:flutter_app/features/users/data/repositories/users_repositories_impl.dart';
 import 'package:flutter_app/features/users/domain/repositories/users_repositories.dart';
@@ -55,6 +57,8 @@ Future<void> setupDependencies() async {
 
 
 
+
+
 //users
 
  getIt.registerLazySingleton<UsersRemoteDataSource>(
@@ -85,6 +89,17 @@ Future<void> setupDependencies() async {
     () => UsersByIdCubit(getIt<GetUserById>()),
   );
 
+
+//splash
+  getIt.registerFactory<SplashCubit>(
+    () => SplashCubit(),
+  );
+
+
+//login
+  getIt.registerFactory<LoginCubit>(
+    () => LoginCubit(),
+  );
 
 
 }
