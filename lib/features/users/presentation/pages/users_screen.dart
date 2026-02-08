@@ -62,7 +62,7 @@ class UsersScreen extends StatelessWidget {
                           return InkWell(
                             onTap: () {
                               CustomNavigator.push(context, AppRoutes.detailsUser,
-                                  args: user);
+                                  arguments: user);
 
                             },
                             child: Card(

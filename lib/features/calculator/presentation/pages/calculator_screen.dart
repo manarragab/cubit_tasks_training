@@ -35,9 +35,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             builder: (context, state) {
               final cubit = context.read<CalculatorCubit>();
 
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              return ListView(
                 children: [
+
                   Text("enter first num"),
                   CustomTextField.numberTextField(
                     controller: cubit.firstNumController,
@@ -47,8 +47,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                     },
                   ),
                   SizedBox(height: 20),
-                  Text("enter seconed num"),
 
+                  Text("enter seconed num"),
                   CustomTextField.numberTextField(
                     controller: cubit.secondNumController,
                     (val) {
@@ -86,8 +86,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   SizedBox(height: 20),
                   Container(
                     width: 200,
-                    height: 230,
-                    margin: EdgeInsets.only(left: 85),
+                    height: 250,
+                    margin: EdgeInsets.symmetric(horizontal: 50),
                     child: GridView.builder(
                       itemCount: 4,
                       gridDelegate:
@@ -102,6 +102,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                             selectedIndex = index;
                             if (index == 0) {
                               cubit.op = "+";
+                              cubit.emit(CalcUpdate());
                             } else if (index == 1) {
                               cubit.op = "-";
                             } else if (index == 2) {
@@ -116,7 +117,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                               child: Text(
                                 cubit.icons[index],
                                 style: TextStyle(
-                                  fontSize: 40,
+                                  fontSize: 50,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -127,7 +128,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 140),
+                    padding: const EdgeInsets.symmetric(horizontal: 100),
                     child: InkWell(
                       onTap: () {
                         if (selectedIndex == 0) {

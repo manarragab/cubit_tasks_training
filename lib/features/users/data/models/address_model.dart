@@ -30,6 +30,7 @@ class AddressModel {
     _data["zipcode"] = zipcode;
     return _data;
   }
+  
   Address toEntity() {
     return Address(
       geolocation: geolocation?.toEntity(),

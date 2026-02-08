@@ -1,4 +1,11 @@
 import 'package:flutter_app/features/login/presentation/cubit/login_cubit.dart';
+import 'package:flutter_app/features/recipes/data/data_sources/recipes_remote_datasource.dart';
+import 'package:flutter_app/features/recipes/data/repositories/recipes_repository_impl.dart';
+import 'package:flutter_app/features/recipes/domain/repository/recipes_repository.dart';
+import 'package:flutter_app/features/recipes/domain/use_cases/get_recipe_by_id.dart';
+import 'package:flutter_app/features/recipes/domain/use_cases/get_recipes.dart';
+import 'package:flutter_app/features/recipes/presentation/cubit/recipe_by_id/recipes_cubit.dart';
+import 'package:flutter_app/features/recipes/presentation/cubit/recipes/recipes_cubit.dart';
 import 'package:flutter_app/features/splash/presentation/cubit/splash_cubit.dart';
 import 'package:flutter_app/features/users/data/data_resources/users_remote_data_source.dart';
 import 'package:flutter_app/features/users/data/repositories/users_repositories_impl.dart';
@@ -101,6 +108,41 @@ Future<void> setupDependencies() async {
     () => LoginCubit(),
   );
 
+
+  //recipes
+   
+ getIt.registerLazySingleton<RecipesRemoteDatasource>(
+    () => RecipesRemoteDatasource(getIt<ApiClient>()),
+  );
+   // Factory: creates new instance every time (for each screen)
+  getIt.registerFactory<RecipesCubit>(
+    () => RecipesCubit(getIt<GetRecipes>()),
+  );
+
+  
+  
+  // 3. Register Repositories
+  getIt.registerLazySingleton<RecipesRepository>(
+    () => RecipesRepositoryImpl(getIt<RecipesRemoteDatasource>()),
+  );
+  
+  // 4. Register Use Cases
+  getIt.registerLazySingleton<GetRecipes>(
+    () => GetRecipes(getIt<RecipesRepository>()),
+  );
+  
+  getIt.registerLazySingleton<GetRecipeById>(
+    () => GetRecipeById(getIt<RecipesRepository>()),
+  );
+//recipe by id
+ getIt.registerFactory<RecipeByIdCubit>(
+    () => RecipeByIdCubit(getIt<GetRecipeById>()),
+  );
+  
+//  getIt.registerLazySingleton<GetRecipeById>(
+//     () => GetRecipeById(getIt<RecipesRepository>()),
+//   );
+  
 
 }
 

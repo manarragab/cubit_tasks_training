@@ -22,5 +22,6 @@ class Product extends Equatable {
 
   @override
   List<Object> get props => [id, title, price, description, category, image, rating];
+
 }
 

@@ -1,7 +1,8 @@
 class ApiConstants {
   // Base URL
-  static const String baseUrl = 'https://fakestoreapi.com';
+  //static const String baseUrl = 'https://fakestoreapi.com';
   
+  static const String baseUrl = 'https://dummyjson.com';
   // Timeouts
   static const int connectTimeout = 30000; // 30 seconds
   static const int receiveTimeout = 30000; // 30 seconds

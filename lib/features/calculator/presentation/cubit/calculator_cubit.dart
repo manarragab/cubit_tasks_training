@@ -8,7 +8,9 @@ class CalculatorCubit extends Cubit<CalculatorState> {
   TextEditingController secondNumController = TextEditingController();
 
   List<String> icons = ['+', '-', '×', '÷'];
+
   List<int> nums = [0, 0];
+
   int result = 0;
   String op="";
 
@@ -60,8 +62,6 @@ class CalculatorCubit extends Cubit<CalculatorState> {
     op="";
     emit(ClearFields());
   }
-
-
 
   void clearResult() {
     result = 0;

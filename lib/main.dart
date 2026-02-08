@@ -23,7 +23,7 @@ class FlutterApp extends StatelessWidget {
         useMaterial3: true,
       ),
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.calculator,
+      initialRoute: AppRoutes.recipes,
       routes: AppRoutes.routes,
       
     );
